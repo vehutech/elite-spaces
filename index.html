@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elite Spaces DÉCOR — Decorating Your World with Elegance</title>
+  <meta name="description" content="Elite Spaces DÉCOR in Lokoja, Kogi State, Nigeria. Luxury corporate, church, wedding, event, seasonal, and interior decoration. Call 0811 122 5860." />
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       1. DESIGN TOKENS & PALETTE
+       ========================================= */
+    :root {
+      --burgundy: #650712;
+      --maroon: #3E030A;
+      --maroon-deep: #290206;
+      --gold: #C99A3B;
+      --gold-light: #E5C168;
+      --gold-soft: rgba(201, 154, 59, 0.22);
+      --ivory: #FAF5EE;
+      --cream: #F3EAE0;
+      --espresso: #241918;
+      --espresso-muted: #5C4946;
+      --border: rgba(101, 7, 18, 0.12);
+      --border-gold: rgba(201, 154, 59, 0.35);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --nav-height: 80px;
+      --container-max: 1360px;
+      --gutter: clamp(1.25rem, 4.5vw, 3.75rem);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--ivory);
+      color: var(--espresso);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--espresso);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; background: none; border: none; outline: none; }
+    button { cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .section-pad {
+      padding-block: clamp(4.5rem, 9.5vw, 8.5rem);
+    }
+
+    .hairline {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+    }
+
+    .eyebrow.on-light {
+      color: var(--burgundy);
+    }
+
+    .eyebrow.on-light::before {
+      background: var(--gold);
+    }
+
+    /* =========================================
+       2. CUSTOM GOLD-ACCENT CURSOR (DESKTOP)
+       ========================================= */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--gold);
+    }
+
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(201, 154, 59, 0.55);
+      transition: width 0.35s var(--ease-out-expo), height 0.35s var(--ease-out-expo), background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+    }
+
+    body.cursor-active .cursor-dot,
+    body.cursor-active .cursor-ring { opacity: 1; }
+
+    body.cursor-hover .cursor-ring {
+      width: 56px;
+      height: 56px;
+      background-color: rgba(201, 154, 59, 0.14);
+      border-color: var(--gold-light);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-dot, .cursor-ring { display: none !important; }
+    }
+
+    /* =========================================
+       3. MOTION & SCROLL REVEALS
+       ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+    .delay-4 { transition-delay: 0.32s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================
+       4. STICKY FROSTED NAVBAR
+       ========================================= */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-height);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .header.scrolled {
+      background-color: rgba(250, 245, 238, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--border-gold);
+      box-shadow: 0 10px 30px rgba(62, 3, 10, 0.05);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .brand-lockup svg.logo-mark {
+      height: 40px;
+      width: auto;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+    }
+
+    .brand-text .wordmark {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--burgundy);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-text .submark {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 3px;
+      font-size: 0.56rem;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      color: var(--burgundy);
+      text-transform: uppercase;
+    }
+
+    .brand-text .submark::before,
+    .brand-text .submark::after {
+      content: '';
+      width: 16px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--espresso-muted);
+      position: relative;
+      padding-block: 4px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--burgundy), var(--gold));
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s var(--ease-out-expo);
+    }
+
+    .nav-link:hover { color: var(--burgundy); }
+    .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      width: 34px;
+      height: 34px;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 120;
+    }
+
+    .menu-toggle span {
+      display: block;
+      height: 1.5px;
+      background-color: var(--burgundy);
+      transition: transform 0.35s var(--ease-out-expo), width 0.35s var(--ease-out-expo);
+    }
+
+    .menu-toggle span:nth-child(1) { width: 26px; }
+    .menu-toggle span:nth-child(2) { width: 18px; }
+    .menu-toggle.open span:nth-child(1) { width: 24px; transform: translateY(3.75px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { width: 24px; transform: translateY(-3.75px) rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+      color: var(--ivory);
+      z-index: 110;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 1.75rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-16px);
+      transition: opacity 0.45s var(--ease-out-expo), transform 0.45s var(--ease-out-expo);
+    }
+
+    .mobile-menu.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    .mobile-menu a {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 7vw, 2.8rem);
+      color: var(--ivory);
+      transition: color 0.3s ease;
+    }
+
+    .mobile-menu a:hover { color: var(--gold-light); }
+
+    /* =========================================
+       5. BUTTONS WITH GOLD SHIMMER
+       ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.9rem 1.85rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo), background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(229, 193, 104, 0.32), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.75s var(--ease-out-expo);
+    }
+
+    .btn:hover::before { left: 140%; }
+
+    .btn-burgundy {
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--maroon) 100%);
+      color: var(--ivory);
+      border: 1px solid rgba(201, 154, 59, 0.45);
+      box-shadow: 0 10px 26px rgba(101, 7, 18, 0.18);
+    }
+
+    .btn-burgundy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(101, 7, 18, 0.28);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: var(--maroon-deep);
+      border: 1px solid var(--gold-light);
+      box-shadow: 0 10px 26px rgba(201, 154, 59, 0.22);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(201, 154, 59, 0.34);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--burgundy);
+      border: 1px solid rgba(101, 7, 18, 0.32);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background-color: rgba(201, 154, 59, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 0.65rem 1.35rem;
+      font-size: 0.7rem;
+    }
+
+    /* =========================================
+       6. FLUID EDITORIAL HERO
+       ========================================= */
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding-top: calc(var(--nav-height) + clamp(2rem, 5vw, 4rem));
+      padding-bottom: clamp(3rem, 6vw, 5rem);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 88% 18%, rgba(201, 154, 59, 0.11), transparent 42%),
+                  radial-gradient(circle at 12% 88%, rgba(101, 7, 18, 0.07), transparent 45%),
+                  var(--ivory);
+    }
+
+    .hero-bg-curves {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.85;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 6.8vw, 6rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      font-weight: 500;
+      color: var(--maroon);
+      margin-top: 1.25rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      color: var(--burgundy);
+      margin-bottom: 1rem;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+      color: var(--espresso-muted);
+      max-width: 50ch;
+      font-weight: 300;
+      line-height: 1.75;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .hero-meta-bar {
+      margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-gold);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+      color: var(--espresso-muted);
+    }
+
+    .hero-meta-item svg {
+      width: 18px;
+      height: 18px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero-meta-item strong,
+    .hero-meta-item a {
+      color: var(--maroon);
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .hero-meta-item a:hover { color: var(--gold); }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-arch {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4 / 5;
+      border-radius: 220px 220px 8px 8px;
+      overflow: hidden;
+      border: 1px solid var(--gold);
+      padding: 10px;
+      background: linear-gradient(160deg, rgba(229, 193, 104, 0.25), rgba(101, 7, 18, 0.08));
+      box-shadow: 0 32px 70px rgba(62, 3, 10, 0.14);
+    }
+
+    .hero-arch-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 210px 210px 4px 4px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--burgundy) 100%);
+      position: relative;
+    }
+
+    .hero-arch-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.4s var(--ease-out-expo);
+    }
+
+    .hero-arch:hover .hero-arch-inner img { transform: scale(1.05); }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 24px;
+      left: -28px;
+      background-color: rgba(250, 245, 238, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold);
+      padding: 1rem 1.35rem;
+      border-radius: 4px;
+      box-shadow: 0 18px 40px rgba(62, 3, 10, 0.12);
+      max-width: 230px;
+    }
+
+    .hero-badge span {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .hero-badge p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--maroon);
+      line-height: 1.25;
+      margin-top: 0.25rem;
+    }
+
+    /* =========================================
+       7. PHILOSOPHY STRIP
+       ========================================= */
+    .philosophy-strip {
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--burgundy) 100%);
+      color: var(--ivory);
+      padding-block: clamp(3rem, 6vw, 4.75rem);
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .philosophy-inner {
+      display: grid;
+      grid-template-columns: 0.35fr 0.65fr;
+      gap: clamp(1.5rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    .philosophy-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3.1vw, 2.65rem);
+      line-height: 1.28;
+      font-weight: 400;
+      color: var(--ivory);
+    }
+
+    .philosophy-quote em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    /* =========================================
+       8. SERVICES SECTION (ALL 7 SERVICES)
+       ========================================= */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      line-height: 1.06;
+      font-weight: 500;
+      color: var(--maroon);
+      margin-top: 0.65rem;
+    }
+
+    .services-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(1.5rem, 3.5vw, 3rem);
+      align-items: start;
+    }
+
+    .services-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.15rem 1.4rem;
+      background-color: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: left;
+      width: 100%;
+      transition: all 0.4s var(--ease-out-expo);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--gold-light), var(--gold));
+      transform: scaleY(0);
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .service-item:hover,
+    .service-item.active {
+      background-color: var(--maroon);
+      color: var(--ivory);
+      border-color: var(--gold);
+      transform: translateX(6px);
+      box-shadow: 0 14px 30px rgba(62, 3, 10, 0.14);
+    }
+
+    .service-item.active::before,
+    .service-item:hover::before {
+      transform: scaleY(1);
+    }
+
+    .service-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background-color: rgba(101, 7, 18, 0.08);
+      color: var(--burgundy);
+      flex-shrink: 0;
+      transition: all 0.35s ease;
+    }
+
+    .service-icon svg { width: 20px; height: 20px; }
+
+    .service-item:hover .service-icon,
+    .service-item.active .service-icon {
+      background-color: var(--gold);
+      color: var(--maroon-deep);
+    }
+
+    .service-name {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .service-num {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .service-preview {
+      position: sticky;
+      top: calc(var(--nav-height) + 24px);
+      background: linear-gradient(160deg, var(--cream) 0%, var(--ivory) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 24px 55px rgba(62, 3, 10, 0.08);
+    }
+
+    .service-preview-media {
+      aspect-ratio: 16 / 11;
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--maroon), var(--burgundy));
+      position: relative;
+    }
+
+    .service-preview-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-out-expo), opacity 0.35s ease;
+    }
+
+    .service-preview-body {
+      padding: 1.75rem 2rem 2rem;
+    }
+
+    .service-preview-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      color: var(--maroon);
+      line-height: 1.15;
+      margin-top: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-preview-body p {
+      color: var(--espresso-muted);
+      font-weight: 300;
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* =========================================
+       9. PORTFOLIO / LOOKBOOK
+       ========================================= */
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--espresso-muted);
+      border: 1px solid var(--border);
+      transition: all 0.35s var(--ease-out-expo);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--burgundy);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--burgundy), var(--maroon));
+      color: var(--ivory);
+      border-color: var(--gold);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1.25rem, 2.5vw, 2rem);
+    }
+
+    .work-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-thumb {
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(135deg, var(--maroon), var(--burgundy));
+      position: relative;
+      margin-bottom: 0.95rem;
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease-out-expo);
+    }
+
+    .work-card:hover .work-thumb img { transform: scale(1.06); }
+
+    .work-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(62, 3, 10, 0.78) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 1rem;
+    }
+
+    .work-card:hover .work-overlay { opacity: 1; }
+
+    .work-pill {
+      background-color: var(--gold-light);
+      color: var(--maroon-deep);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .work-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .work-title {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      color: var(--maroon);
+      font-weight: 500;
+      line-height: 1.2;
+      transition: color 0.3s ease;
+    }
+
+    .work-card:hover .work-title { color: var(--gold); }
+
+    /* =========================================
+       10. PROCESS TIMELINE
+       ========================================= */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      border-top: 1px solid var(--border-gold);
+      padding-top: 2.5rem;
+    }
+
+    .process-num {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.9rem;
+    }
+
+    .process-step h4 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--maroon);
+      margin-bottom: 0.5rem;
+    }
+
+    .process-step p {
+      font-size: 0.9rem;
+      color: var(--espresso-muted);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* =========================================
+       11. CONSULTATION & CONTACT (DARK MAROON)
+       ========================================= */
+    .contact-section {
+      background: linear-gradient(155deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+      color: var(--ivory);
+      border-top: 2px solid var(--gold);
+      position: relative;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(2.5rem, 6vw, 5.5rem);
+      align-items: start;
+    }
+
+    .contact-section .section-title { color: var(--ivory); }
+
+    .closing-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      color: var(--gold-light);
+      margin-top: 1.25rem;
+    }
+
+    .contact-details {
+      margin-top: 2.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-gold);
+      display: grid;
+      gap: 1.35rem;
+    }
+
+    .detail-block span {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .detail-block p,
+    .detail-block a {
+      font-size: 1.05rem;
+      color: var(--ivory);
+      font-weight: 300;
+    }
+
+    .detail-block a.phone-highlight {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      color: var(--gold-light);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.3s ease;
+    }
+
+    .detail-block a.phone-highlight:hover { color: #FFFFFF; }
+
+    .inquiry-card {
+      background-color: rgba(250, 245, 238, 0.05);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+      backdrop-filter: blur(10px);
+    }
+
+    .inquiry-form {
+      display: grid;
+      gap: 1.35rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.78rem 0;
+      border-bottom: 1px solid rgba(229, 193, 104, 0.35);
+      font-size: 0.96rem;
+      color: var(--ivory);
+      background-color: transparent;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-control::placeholder { color: rgba(250, 245, 238, 0.45); }
+    .form-control option { background-color: var(--maroon-deep); color: var(--ivory); }
+    .form-control:focus { border-bottom-color: var(--gold-light); }
+    .form-control.error { border-bottom-color: #FF8A8A; }
+
+    .error-msg {
+      font-size: 0.74rem;
+      color: #FFA4A4;
+      display: none;
+    }
+
+    .form-group.has-error .error-msg { display: block; }
+
+    .form-success {
+      display: none;
+      padding: 1.5rem 0;
+      animation: fadeUp 0.6s var(--ease-out-expo) forwards;
+    }
+
+    .form-success.visible { display: block; }
+
+    .form-success h3 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--gold-light);
+      margin-bottom: 0.65rem;
+    }
+
+    .form-success p {
+      color: rgba(250, 245, 238, 0.88);
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    /* =========================================
+       12. FOOTER
+       ========================================= */
+    .footer {
+      background-color: var(--maroon-deep);
+      color: rgba(250, 245, 238, 0.72);
+      border-top: 1px solid rgba(201, 154, 59, 0.25);
+      padding-block: 2.25rem;
+      font-size: 0.82rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer .brand-text .wordmark,
+    .footer .brand-text .submark {
+      color: var(--gold-light);
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .footer-meta a:hover { color: var(--gold-light); }
+
+    /* =========================================
+       13. LOOKBOOK MODAL
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(41, 2, 6, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 3vw, 2rem);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal-card {
+      background-color: var(--ivory);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      transform: translateY(20px) scale(0.98);
+      transition: transform 0.45s var(--ease-out-expo);
+      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-backdrop.open .modal-card { transform: translateY(0) scale(1); }
+
+    .modal-image {
+      background-color: var(--maroon);
+      min-height: 320px;
+    }
+
+    .modal-image img { width: 100%; height: 100%; object-fit: cover; }
+
+    .modal-content {
+      padding: clamp(1.75rem, 3.5vw, 2.75rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--ivory);
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      z-index: 10;
+      transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .modal-close:hover {
+      transform: rotate(90deg);
+      background-color: var(--burgundy);
+      color: var(--ivory);
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+      color: var(--maroon);
+      line-height: 1.1;
+      margin-top: 0.45rem;
+    }
+
+    .modal-desc {
+      color: var(--espresso-muted);
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    /* =========================================
+       14. RESPONSIVE
+       ========================================= */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .philosophy-inner,
+      .services-layout,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-preview { position: static; }
+      .hero-badge { left: 16px; bottom: 16px; }
+      .works-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .modal-card { grid-template-columns: 1fr; }
+      .modal-image { max-height: 320px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .nav-actions .btn { display: none; }
+      .menu-toggle { display: flex; }
+      .works-grid,
+      .process-grid,
+      .form-row { grid-template-columns: 1fr; }
+      .hero-badge { position: static; margin-top: 1rem; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Gold Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="header" id="header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-lockup" aria-label="Elite Spaces DÉCOR Home" data-cursor-hover>
+        <!-- Bespoke Inline SVG Logo: Gold roofline + 4-pane window + draped crimson silk -->
+        <svg class="logo-mark" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E5C168"/>
+              <stop offset="55%" stop-color="#C99A3B"/>
+              <stop offset="100%" stop-color="#9A7020"/>
+            </linearGradient>
+            <linearGradient id="crimsonSilk" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7D0918"/>
+              <stop offset="60%" stop-color="#650712"/>
+              <stop offset="100%" stop-color="#3E030A"/>
+            </linearGradient>
+          </defs>
+          <!-- Gold Roofline -->
+          <path d="M12 36L46 10L70 28" stroke="url(#goldGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Gold Chimney Accent -->
+          <path d="M24 21V14H31V18" stroke="url(#goldGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Flowing Gold Base Swoosh -->
+          <path d="M8 46C24 38 42 50 64 42" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- 4-Pane Window Grid -->
+          <rect x="38" y="25" width="7" height="7" rx="1" fill="#650712"/>
+          <rect x="47" y="25" width="7" height="7" rx="1" fill="url(#goldGrad)"/>
+          <rect x="38" y="34" width="7" height="7" rx="1" fill="url(#goldGrad)"/>
+          <rect x="47" y="34" width="7" height="7" rx="1" fill="#650712"/>
+          <!-- Draped Crimson Silk Ribbon -->
+          <path d="M46 10C66 20 70 42 96 36C79 49 62 47 52 34C61 52 80 58 102 47C84 64 59 64 47 46" fill="url(#crimsonSilk)"/>
+        </svg>
+        <div class="brand-text">
+          <span class="wordmark">Elite Spaces</span>
+          <span class="submark">DÉCOR</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#services" class="nav-link" data-cursor-hover>Services</a></li>
+          <li><a href="#portfolio" class="nav-link" data-cursor-hover>Portfolio</a></li>
+          <li><a href="#process" class="nav-link" data-cursor-hover>Process</a></li>
+          <li><a href="#contact" class="nav-link" data-cursor-hover>Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-burgundy btn-sm" data-cursor-hover>Book Consultation</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false" data-cursor-hover>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#portfolio" class="mobile-link">Portfolio</a>
+    <a href="#process" class="mobile-link">Process</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="tel:08111225860" class="btn btn-gold" style="margin-top: 1rem;">Call 0811 122 5860</a>
+  </div>
+
+  <main id="top">
+    <!-- Fluid Editorial Hero -->
+    <section class="hero">
+      <!-- Subtle Parallax Gold/Burgundy SVG Curves -->
+      <svg class="hero-bg-curves" id="heroCurves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M980 -40C1060 220 1320 260 1480 480" stroke="#C99A3B" stroke-opacity="0.22" stroke-width="1.5"/>
+        <path d="M1040 -40C1140 260 1280 340 1500 560" stroke="#650712" stroke-opacity="0.1" stroke-width="1.2"/>
+        <path d="M-80 680C220 560 420 820 760 720" stroke="#C99A3B" stroke-opacity="0.2" stroke-width="1.5"/>
+      </svg>
+
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow on-light reveal">Lokoja · Kogi State, Nigeria</span>
+          <h1 class="hero-title reveal delay-1">
+            Timeless <em>Elegance</em> for Every Space.
+          </h1>
+          <p class="hero-tagline reveal delay-2">...Decorating Your World with Elegance.</p>
+          <p class="hero-sub reveal delay-2">
+            Elite Spaces DÉCOR transforms corporate offices, sanctuaries, weddings, grand venues, and private interiors with rich architectural grace and unforgettable warmth.
+          </p>
+
+          <div class="hero-actions reveal delay-3">
+            <a href="#contact" class="btn btn-burgundy" data-cursor-hover>
+              Book a Consultation
+            </a>
+            <a href="#services" class="btn btn-outline" data-cursor-hover>
+              Explore Services
+            </a>
+          </div>
+
+          <div class="hero-meta-bar reveal delay-4">
+            <div class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span><strong>Lokoja</strong> · Kogi State</span>
+            </div>
+            <div class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <a href="tel:08111225860" data-cursor-hover>0811 122 5860</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal delay-2">
+          <div class="hero-arch" id="heroArch">
+            <div class="hero-arch-inner">
+              <img
+                src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=960&q=85"
+                alt="Luxury floral reception decoration with gold chandeliers"
+                onerror="this.style.display='none'"
+              />
+            </div>
+          </div>
+          <div class="hero-badge">
+            <span>Signature Promise</span>
+            <p>Elegant Spaces... Lasting Impressions</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy / Identity Strip -->
+    <section class="philosophy-strip">
+      <div class="container philosophy-inner">
+        <div class="reveal">
+          <span class="eyebrow">Our Identity</span>
+        </div>
+        <h2 class="philosophy-quote reveal delay-1">
+          Every room deserves a composed silhouette—where rich textures, warm light, and <em>refined craftsmanship</em> turn moments into lasting impressions.
+        </h2>
+      </div>
+    </section>
+
+    <!-- Our Services (All 7 Services) -->
+    <section class="section-pad" id="services">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow on-light reveal">What We Do</span>
+            <h2 class="section-title reveal delay-1">Our Services</h2>
+          </div>
+          <p class="reveal delay-2" style="color: var(--espresso-muted); max-width: 40ch; font-weight: 300;">
+            Select a service below to preview how we bring understated grandeur to every environment.
+          </p>
+        </div>
+
+        <div class="services-layout">
+          <div class="services-list" id="servicesList">
+            <!-- Populated cleanly via JS with all 7 services & Lucide-style icons -->
+          </div>
+
+          <aside class="service-preview reveal delay-2" id="servicePreview" aria-live="polite">
+            <div class="service-preview-media">
+              <img id="previewImg" src="" alt="" onerror="this.style.display='none'" />
+            </div>
+            <div class="service-preview-body">
+              <span class="eyebrow on-light" id="previewTag">Service 01</span>
+              <h3 id="previewTitle">Corporate Office Decoration</h3>
+              <p id="previewDesc"></p>
+              <a href="#contact" class="btn btn-burgundy btn-sm" id="previewCta" data-cursor-hover>
+                Inquire About This Service
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="hairline"></div></div>
+
+    <!-- Portfolio / Lookbook -->
+    <section class="section-pad" id="portfolio">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow on-light reveal">Selected Archive</span>
+            <h2 class="section-title reveal delay-1">Lookbook &amp; Portfolio</h2>
+          </div>
+          <div class="filter-bar reveal delay-2" role="tablist" aria-label="Filter Portfolio">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true" data-cursor-hover>All</button>
+            <button class="filter-btn" data-filter="weddings" role="tab" aria-selected="false" data-cursor-hover>Weddings</button>
+            <button class="filter-btn" data-filter="corporate" role="tab" aria-selected="false" data-cursor-hover>Corporate</button>
+            <button class="filter-btn" data-filter="church" role="tab" aria-selected="false" data-cursor-hover>Church &amp; Events</button>
+            <button class="filter-btn" data-filter="interiors" role="tab" aria-selected="false" data-cursor-hover>Interiors</button>
+          </div>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section-pad" id="process" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 2.25rem;">
+          <div>
+            <span class="eyebrow on-light reveal">How We Work</span>
+            <h2 class="section-title reveal delay-1">Our Process</h2>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step reveal">
+            <div class="process-num">01</div>
+            <h4>Discovery</h4>
+            <p>We listen to your vision, venue details, color preferences, and celebration goals.</p>
+          </div>
+          <div class="process-step reveal delay-1">
+            <div class="process-num">02</div>
+            <h4>Concept &amp; Palette</h4>
+            <p>Curated floral direction, drapery concepts, lighting moodboards, and layout plans.</p>
+          </div>
+          <div class="process-step reveal delay-2">
+            <div class="process-num">03</div>
+            <h4>Precision Styling</h4>
+            <p>Dedicated on-site setup with meticulous attention to every drape, centerpiece, and finish.</p>
+          </div>
+          <div class="process-step reveal delay-3">
+            <div class="process-num">04</div>
+            <h4>Grand Reveal</h4>
+            <p>A seamless, breathtaking space ready to welcome your guests and leave lasting impressions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultation & Contact (Rich Dark Maroon) -->
+    <section class="section-pad contact-section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow reveal">Book a Consultation</span>
+          <h2 class="section-title reveal delay-1">Let Us Decorate Your Next Space</h2>
+          <p class="closing-tagline reveal delay-2">Elegant Spaces... Lasting Impressions</p>
+          <p class="reveal delay-2" style="color: rgba(250, 245, 238, 0.78); margin-top: 1rem; max-width: 44ch; font-weight: 300; line-height: 1.75;">
+            Reach out to schedule a private design consultation for your office, church, wedding, or special occasion in Lokoja and beyond.
+          </p>
+
+          <div class="contact-details reveal delay-3">
+            <div class="detail-block">
+              <span>Studio Location</span>
+              <p>Lokoja, Kogi State, Nigeria</p>
+            </div>
+            <div class="detail-block">
+              <span>Direct Phone</span>
+              <a href="tel:08111225860" class="phone-highlight" data-cursor-hover>0811 122 5860</a>
+            </div>
+            <div class="detail-block">
+              <span>Consultations</span>
+              <p>Monday – Saturday · By Appointment</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="inquiry-card reveal delay-2">
+          <form class="inquiry-form" id="inquiryForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" class="form-control" placeholder="Your name" required />
+                <span class="error-msg">Please enter your name.</span>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" class="form-control" placeholder="e.g., 0811 122 5860" required />
+                <span class="error-msg">Please enter a valid phone number.</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="service">Service Needed</label>
+              <select id="service" class="form-control">
+                <option value="Corporate Office Decoration">Corporate Office Decoration</option>
+                <option value="Church & Auditorium Decoration">Church &amp; Auditorium Decoration</option>
+                <option value="Event & Venue Decoration">Event &amp; Venue Decoration</option>
+                <option value="Wedding & Reception Decoration">Wedding &amp; Reception Decoration</option>
+                <option value="Christmas & Seasonal Decoration">Christmas &amp; Seasonal Decoration</option>
+                <option value="Interior Styling & Space Beautification">Interior Styling &amp; Space Beautification</option>
+                <option value="Special Occasions">Special Occasions</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="eventDate">Event Date / Location</label>
+              <input type="text" id="eventDate" class="form-control" placeholder="e.g., 14 March · Lokoja, Kogi State" />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Project Details</label>
+              <textarea id="message" rows="3" class="form-control" placeholder="Tell us about your vision, colors, or venue..." required></textarea>
+              <span class="error-msg">Please share a brief note about your project.</span>
+            </div>
+
+            <div style="margin-top: 0.5rem;">
+              <button type="submit" class="btn btn-gold" style="width: 100%;" data-cursor-hover>
+                Request Consultation
+              </button>
+            </div>
+          </form>
+
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+            <span class="eyebrow" style="margin-bottom: 0.65rem;">Request Received</span>
+            <h3>Thank you for reaching out.</h3>
+            <p>
+              Our Lokoja design team has received your consultation request and will contact you shortly. For immediate bookings, call us directly on
+              <a href="tel:08111225860" style="color: var(--gold-light); font-weight: 600;">0811 122 5860</a>.
+            </p>
+            <button type="button" class="btn btn-gold btn-sm" id="resetFormBtn" style="margin-top: 1.5rem;" data-cursor-hover>
+              Send Another Request
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#top" class="brand-lockup" data-cursor-hover>
+        <div class="brand-text" style="align-items: flex-start;">
+          <span class="wordmark" style="font-size: 1.1rem;">Elite Spaces</span>
+          <span class="submark">DÉCOR</span>
+        </div>
+      </a>
+      <div class="footer-meta">
+        <span>Lokoja, Kogi State, Nigeria</span>
+        <a href="tel:08111225860" data-cursor-hover>0811 122 5860</a>
+        <span>&copy; 2026 Elite Spaces DÉCOR</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lookbook Lightbox Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close modal" data-cursor-hover>&times;</button>
+      <div class="modal-image">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-content">
+        <div>
+          <span class="eyebrow on-light" id="modalCategory">Category</span>
+          <h3 class="modal-title" id="modalTitle">Project Title</h3>
+          <p class="modal-desc" id="modalDesc" style="margin-top: 1rem;"></p>
+        </div>
+        <a href="#contact" class="btn btn-burgundy" id="modalInquireBtn" data-cursor-hover>
+          Book Similar Styling
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* -----------------------------------------
+         1. ALL 7 SERVICES DATA + LUCIDE ICONS
+         ----------------------------------------- */
+      const services = [
+        {
+          num: '01',
+          name: 'Corporate Office Decoration',
+          desc: 'Executive workspaces, reception lobbies, and boardrooms styled with refined textures, structured greenery, and calm prestige that reflects your brand.',
+          img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>'
+        },
+        {
+          num: '02',
+          name: 'Church & Auditorium Decoration',
+          desc: 'Dignified sanctuary styling, stage drapery, altar floral arrangements, and warm ambient lighting for worship services, conventions, and thanksgiving events.',
+          img: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M9.5 4.5h5M5 22V12l7-5 7 5v10H5z"/><path d="M9 22v-5a3 3 0 0 1 6 0v5"/></svg>'
+        },
+        {
+          num: '03',
+          name: 'Event & Venue Decoration',
+          desc: 'Full-scale venue transformations featuring tailored silk draping, architectural backdrops, curated table settings, and dramatic lighting choreography.',
+          img: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
+        },
+        {
+          num: '04',
+          name: 'Wedding & Reception Decoration',
+          desc: 'Romantic bridal stages, lush floral arches, chandelier accents, and opulent reception halls designed to make your celebration truly unforgettable.',
+          img: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>'
+        },
+        {
+          num: '05',
+          name: 'Christmas & Seasonal Decoration',
+          desc: 'Bespoke festive installations—sculptural trees, warm gold garlands, illuminated entrances, and seasonal styling for homes, hotels, and corporate spaces.',
+          img: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=85',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L6 10h4l-5 8h14l-5-8h4L12 2z"/><path d="M12 18v4"/></svg>'
+        },
+        {
+          num: '06',
+          name: 'Interior Styling & Space Beautification',
+          desc: 'Thoughtful residential and boutique interior enhancements—balancing color palettes, accent lighting, soft furnishings, and focal pieces with understated luxury.',
+          img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>'
+        },
+        {
+          num: '07',
+          name: 'Special Occasions',
+          desc: 'Intimate anniversaries, milestone birthdays, bridal showers, and private dinners crafted with personal storytelling and warm, elegant details.',
+          img: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+        }
+      ];
+
+      const servicesList = document.getElementById('servicesList');
+      const previewImg = document.getElementById('previewImg');
+      const previewTag = document.getElementById('previewTag');
+      const previewTitle = document.getElementById('previewTitle');
+      const previewDesc = document.getElementById('previewDesc');
+      const previewCta = document.getElementById('previewCta');
+      const serviceSelect = document.getElementById('service');
+
+      function selectService(index) {
+        const s = services[index];
+        document.querySelectorAll('.service-item').forEach((el, i) => {
+          el.classList.toggle('active', i === index);
+        });
+        previewImg.style.opacity = '0.3';
+        setTimeout(() => {
+          previewImg.src = s.img;
+          previewImg.alt = s.name;
+          previewImg.style.display = 'block';
+          previewImg.style.opacity = '1';
+        }, 120);
+        previewTag.textContent = `Service ${s.num}`;
+        previewTitle.textContent = s.name;
+        previewDesc.textContent = s.desc;
+        previewCta.onclick = () => {
+          serviceSelect.value = s.name;
+        };
+      }
+
+      services.forEach((s, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'service-item reveal is-visible' + (index === 0 ? ' active' : '');
+        btn.setAttribute('data-cursor-hover', '');
+        btn.innerHTML = `
+          <div class="service-left">
+            <div class="service-icon">${s.icon}</div>
+            <span class="service-name">${s.name}</span>
+          </div>
+          <span class="service-num">${s.num}</span>
+        `;
+        btn.addEventListener('click', () => selectService(index));
+        servicesList.appendChild(btn);
+      });
+      selectService(0);
+
+      /* -----------------------------------------
+         2. PORTFOLIO / LOOKBOOK DATA
+         ----------------------------------------- */
+      const portfolio = [
+        {
+          title: 'Royal Crimson & Gold Reception',
+          category: 'weddings',
+          label: 'Weddings',
+          img: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85',
+          desc: 'A grand wedding reception draped in warm ivory silk, accented with metallic gold centerpieces and cascading floral chandeliers.'
+        },
+        {
+          title: 'Executive Atrium Styling',
+          category: 'corporate',
+          label: 'Corporate',
+          img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85',
+          desc: 'Clean architectural office styling designed to welcome clients with calm authority and warm ambient lighting.'
+        },
+        {
+          title: 'Grand Sanctuary Altar',
+          category: 'church',
+          label: 'Church & Events',
+          img: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85',
+          desc: 'Elegant church auditorium drapery and balanced floral arrangements crafted for a joyous thanksgiving celebration.'
+        },
+        {
+          title: 'Golden Living Sanctuary',
+          category: 'interiors',
+          label: 'Interiors',
+          img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85',
+          desc: 'Warm cream interiors elevated with brushed gold accents, sculptural lighting, and curated soft furnishings.'
+        },
+        {
+          title: 'Candlelit Gala Hall',
+          category: 'church',
+          label: 'Church & Events',
+          img: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85',
+          desc: 'A formal evening venue styled with sweeping table linens, golden glassware, and intimate atmospheric lighting.'
+        },
+        {
+          title: 'Festive Season Installation',
+          category: 'interiors',
+          label: 'Interiors',
+          img: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=85',
+          desc: 'Rich burgundy and champagne gold holiday styling crafted to fill the room with timeless festive warmth.'
+        }
+      ];
+
+      const worksGrid = document.getElementById('worksGrid');
+      function renderWorks(filter = 'all') {
+        worksGrid.innerHTML = '';
+        const items = filter === 'all' ? portfolio : portfolio.filter(p => p.category === filter);
+        items.forEach((item, idx) => {
+          const card = document.createElement('article');
+          card.className = 'work-card';
+          card.style.animation = `fadeUp 0.6s var(--ease-out-expo) ${idx * 0.06}s both`;
+          card.setAttribute('data-cursor-hover', '');
+          card.innerHTML = `
+            <div class="work-thumb">
+              <img src="${item.img}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'" />
+              <div class="work-overlay"><span class="work-pill">View Details</span></div>
+            </div>
+            <div class="work-meta"><span>${item.label}</span><span>Lokoja</span></div>
+            <h3 class="work-title">${item.title}</h3>
+          `;
+          card.addEventListener('click', () => openModal(item));
+          worksGrid.appendChild(card);
+        });
+        attachCursorHovers();
+      }
+      renderWorks('all');
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          renderWorks(btn.dataset.filter);
+        });
+      });
+
+      /* -----------------------------------------
+         3. MODAL LIGHTBOX
+         ----------------------------------------- */
+      const modal = document.getElementById('projectModal');
+      const modalClose = document.getElementById('modalClose');
+      const modalImg = document.getElementById('modalImg');
+      const modalCategory = document.getElementById('modalCategory');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalInquireBtn = document.getElementById('modalInquireBtn');
+
+      function openModal(item) {
+        modalImg.src = item.img;
+        modalImg.alt = item.title;
+        modalCategory.textContent = item.label;
+        modalTitle.textContent = item.title;
+        modalDesc.textContent = item.desc;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modalInquireBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+      /* -----------------------------------------
+         4. STICKY HEADER & MOBILE MENU
+         ----------------------------------------- */
+      const header = document.getElementById('header');
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 36);
+      }, { passive: true });
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = menuToggle.classList.toggle('open');
+        mobileMenu.classList.toggle('open', isOpen);
+        menuToggle.setAttribute('aria-expanded', isOpen);
+        mobileMenu.setAttribute('aria-hidden', !isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          menuToggle.classList.remove('open');
+          mobileMenu.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          mobileMenu.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        });
+      });
+
+      /* -----------------------------------------
+         5. SCROLL REVEAL & HERO PARALLAX
+         ----------------------------------------- */
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -30px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      const heroCurves = document.getElementById('heroCurves');
+      const heroArch = document.getElementById('heroArch');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.addEventListener('scroll', () => {
+          const y = window.scrollY;
+          if (y < window.innerHeight) {
+            if (heroCurves) heroCurves.style.transform = `translateY(${y * 0.12}px)`;
+            if (heroArch) heroArch.style.transform = `translateY(${y * 0.05}px)`;
+          }
+        }, { passive: true });
+      }
+
+      /* -----------------------------------------
+         6. CUSTOM GOLD CURSOR
+         ----------------------------------------- */
+      const dot = document.getElementById('cursorDot');
+      const ring = document.getElementById('cursorRing');
+      let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          document.body.classList.add('cursor-active');
+          dot.style.left = `${mouseX}px`;
+          dot.style.top = `${mouseY}px`;
+        });
+        (function animateRing() {
+          ringX += (mouseX - ringX) * 0.14;
+          ringY += (mouseY - ringY) * 0.14;
+          ring.style.left = `${ringX}px`;
+          ring.style.top = `${ringY}px`;
+          requestAnimationFrame(animateRing);
+        })();
+      }
+
+      function attachCursorHovers() {
+        document.querySelectorAll('[data-cursor-hover]').forEach(el => {
+          el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+          el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+        });
+      }
+      attachCursorHovers();
+
+      /* -----------------------------------------
+         7. CONSULTATION FORM VALIDATION
+         ----------------------------------------- */
+      const form = document.getElementById('inquiryForm');
+      const formSuccess = document.getElementById('formSuccess');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+        const nameEl = document.getElementById('name');
+        const phoneEl = document.getElementById('phone');
+        const msgEl = document.getElementById('message');
+
+        [
+          { el: nameEl, ok: nameEl.value.trim().length > 1 },
+          { el: phoneEl, ok: phoneEl.value.trim().length >= 7 },
+          { el: msgEl, ok: msgEl.value.trim().length > 4 }
+        ].forEach(({ el, ok }) => {
+          const group = el.closest('.form-group');
+          group.classList.toggle('has-error', !ok);
+          el.classList.toggle('error', !ok);
+          if (!ok) valid = false;
+        });
+
+        if (valid) {
+          form.style.display = 'none';
+          formSuccess.classList.add('visible');
+        }
+      });
+
+      resetFormBtn.addEventListener('click', () => {
+        form.reset();
+        form.style.display = 'grid';
+        formSuccess.classList.remove('visible');
+      });
+    });
+  </script>
+</body>
+</html>
